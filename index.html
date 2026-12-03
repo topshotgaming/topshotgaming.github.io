@@ -584,6 +584,433 @@ section {
 </script>
 
 <style>
+
+/* PREMIUM DROPDOWN MENU */
+
+nav {
+    z-index: 1000;
+}
+
+.ts-menu {
+    position: relative;
+}
+
+.ts-menu-trigger {
+    background: rgba(255,255,255,0.06);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.ts-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 210px;
+    padding: 15px;
+    background: #101c28;
+    border: 1px solid rgba(0,255,190,0.18);
+    border-radius: 14px;
+    box-shadow: 0 15px 45px #0006;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.35s ease;
+}
+
+.ts-dropdown a {
+    display: block;
+    padding: 14px 16px;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.ts-dropdown a:hover {
+    background: rgba(0,255,190,0.09);
+    color: #00e8b5;
+    transform: translateX(5px);
+}
+
+.ts-menu.open .ts-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.ts-blur-target {
+    transition: filter 0.4s ease;
+}
+
+body.ts-menu-open .ts-blur-target {
+    filter: blur(6px) brightness(0.7);
+}
+
+
+/* SMOOTH BOX ZOOM */
+
+.ts-hover-box {
+    transition: scale 0.45s ease,
+                box-shadow 0.45s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ts-hover-box:hover {
+        scale: 1.08;
+        box-shadow: 0 15px 40px
+                    rgba(0,255,190,0.13);
+    }
+
+    .btn:hover {
+        scale: 1.06;
+    }
+}
+
+
+/* MAGNETIC TEXT WITH PROPER SPACING */
+
+.ts-magnetic {
+    cursor: default;
+}
+
+.ts-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.ts-letter {
+    display: inline-block;
+    transform-origin: center;
+    transition: text-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.ts-letter-space {
+    white-space: pre;
+}
+
+
+/* CINEMATIC BOTTOM TO TOP REVEAL */
+
+.ts-reveal {
+    opacity: 0;
+    translate: 0 55px;
+    transition:
+        opacity 1s ease,
+        translate 1.2s cubic-bezier(0.16,1,0.3,1);
+}
+
+.ts-reveal.ts-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+@media (max-width: 768px) {
+    .ts-dropdown {
+        min-width: 170px;
+    }
+
+    .ts-hover-box:hover {
+        scale: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ts-reveal {
+        opacity: 1;
+        translate: none;
+    }
+
+    .ts-letter,
+    .ts-hover-box,
+    .ts-dropdown,
+    .ts-blur-target {
+        transition: none;
+    }
+
+    .ts-hover-box:hover,
+    .btn:hover {
+        scale: 1;
+    }
+}
+
+</style>
+
+<script>
+(() => {
+
+    const reduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    const desktop = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    );
+
+
+    /* DROPDOWN MENU */
+
+    const nav = document.querySelector("nav");
+
+    if (nav && !nav.querySelector(".ts-menu")) {
+
+        const links = [...nav.querySelectorAll("a")]
+            .filter(a =>
+                /^(home|videos|about|contact)$/i
+                .test(a.textContent.trim())
+            );
+
+        if (links.length) {
+
+            const menu = document.createElement("div");
+            menu.className = "ts-menu";
+
+            const trigger = document.createElement("button");
+            trigger.className = "ts-menu-trigger";
+            trigger.type = "button";
+            trigger.textContent = "Menu ▾";
+            trigger.setAttribute("aria-expanded", "false");
+
+            const dropdown = document.createElement("div");
+            dropdown.className = "ts-dropdown";
+
+            links[0].parentElement.insertBefore(
+                menu, links[0]
+            );
+
+            links.forEach(link => {
+                dropdown.appendChild(link);
+            });
+
+            menu.append(trigger, dropdown);
+
+            document.querySelectorAll(
+                ".hero, section, footer"
+            ).forEach(el => {
+                if (!el.contains(nav)) {
+                    el.classList.add("ts-blur-target");
+                }
+            });
+
+            function openMenu() {
+                menu.classList.add("open");
+                document.body.classList.add("ts-menu-open");
+                trigger.setAttribute("aria-expanded", "true");
+            }
+
+            function closeMenu() {
+                menu.classList.remove("open");
+                document.body.classList.remove("ts-menu-open");
+                trigger.setAttribute("aria-expanded", "false");
+            }
+
+            menu.addEventListener("mouseenter", () => {
+                if (desktop.matches) openMenu();
+            });
+
+            menu.addEventListener("mouseleave", () => {
+                if (desktop.matches) closeMenu();
+            });
+
+            trigger.addEventListener("click", () => {
+                menu.classList.contains("open")
+                    ? closeMenu() : openMenu();
+            });
+
+            dropdown.addEventListener("click", closeMenu);
+
+            document.addEventListener("click", e => {
+                if (!menu.contains(e.target)) closeMenu();
+            });
+
+            document.addEventListener("keydown", e => {
+                if (e.key === "Escape") closeMenu();
+            });
+        }
+    }
+
+
+    /* BOX ZOOM */
+
+    document.querySelectorAll(
+        ".card, .video-card, .submit-box, .submit-card"
+    ).forEach(el => {
+        el.classList.add("ts-hover-box");
+    });
+
+    document.querySelectorAll(".hero h2").forEach(h => {
+        if (h.textContent.includes("Submit Your Clip")) {
+            h.parentElement.classList.add("ts-hover-box");
+        }
+    });
+
+
+    /* MAGNETIC TEXT */
+
+    document.querySelectorAll(
+        ".hero h1, .hero h1 span, section h2, .hero p, section p"
+    ).forEach(el => {
+
+        if (el.closest(".gta-character")) return;
+
+        const nodes = [...el.childNodes].filter(
+            n => n.nodeType === 3 && n.textContent.trim()
+        );
+
+        if (!nodes.length) return;
+
+        el.classList.add("ts-magnetic");
+
+        nodes.forEach(node => {
+
+            const fragment = document.createDocumentFragment();
+
+            node.textContent.split(/(\s+)/).forEach(word => {
+
+                if (/^\s+$/.test(word)) {
+                    fragment.appendChild(
+                        document.createTextNode(word)
+                    );
+                    return;
+                }
+
+                const wrap = document.createElement("span");
+                wrap.className = "ts-word";
+
+                [...word].forEach(char => {
+                    const letter = document.createElement("span");
+                    letter.className = "ts-letter";
+                    letter.textContent = char;
+                    wrap.appendChild(letter);
+                });
+
+                fragment.appendChild(wrap);
+            });
+
+            node.replaceWith(fragment);
+        });
+
+    });
+
+    const groups = [...document.querySelectorAll(".ts-magnetic")]
+        .map(el => ({
+            el,
+            letters: [...el.querySelectorAll(".ts-letter")]
+                .filter(s => s.closest(".ts-magnetic") === el)
+                .map(s => ({ s, value: 0 }))
+        }));
+
+    let mouse = null;
+    let frame = null;
+
+    document.addEventListener("pointermove", e => {
+
+        if (!desktop.matches || reduced.matches) return;
+
+        mouse = { x: e.clientX, y: e.clientY };
+
+        if (!frame) frame = requestAnimationFrame(animate);
+    });
+
+    document.addEventListener("pointerleave", () => {
+        mouse = null;
+        if (!frame) frame = requestAnimationFrame(animate);
+    });
+
+    function animate() {
+
+        let moving = false;
+
+        groups.forEach(group => {
+
+            const bounds = group.el.getBoundingClientRect();
+
+            const inside = mouse &&
+                mouse.x >= bounds.left &&
+                mouse.x <= bounds.right &&
+                mouse.y >= bounds.top - 15 &&
+                mouse.y <= bounds.bottom + 15;
+
+            group.letters.forEach(item => {
+
+                const s = item.s;
+                const r = s.getBoundingClientRect();
+
+                const distance = inside
+                    ? Math.hypot(
+                        mouse.x - (r.left + r.width / 2),
+                        mouse.y - (r.top + r.height / 2)
+                    )
+                    : 1000;
+
+                const target = Math.exp(
+                    -Math.pow(distance / 48, 2)
+                ) * 0.30;
+
+                item.value += (target - item.value) * 0.15;
+
+                if (Math.abs(target - item.value) > 0.001) {
+                    moving = true;
+                }
+
+                const v = item.value;
+
+                s.style.transform =
+                    `translateY(${-v * 10}px) scale(${1 + v})`;
+
+                const gap = s.offsetWidth * v * 0.6;
+
+                s.style.marginLeft = `${gap}px`;
+                s.style.marginRight = `${gap}px`;
+
+                s.style.textShadow =
+                    `0 0 ${v * 12}px rgba(0,255,190,0.12)`;
+            });
+        });
+
+        frame = moving
+            ? requestAnimationFrame(animate)
+            : null;
+    }
+
+
+    /* SMOOTH SCROLL TEXT REVEAL */
+
+    if (!reduced.matches && "IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("ts-visible");
+                } else {
+                    entry.target.classList.remove("ts-visible");
+                }
+
+            });
+
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll(
+            ".hero h1, .hero h2, .hero p, section h2, section p"
+        ).forEach((el, i) => {
+
+            el.classList.add("ts-reveal");
+            el.style.transitionDelay = `${(i % 3) * 0.12}s`;
+
+            observer.observe(el);
+        });
+    }
+
+})();
+</script>
+
+<style>
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
 
     .hero > div:has(h2),
