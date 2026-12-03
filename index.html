@@ -509,5 +509,79 @@ section {
 }
 </style>
 
+<style>
+@media (prefers-reduced-motion: no-preference) {
+
+    .hero h1 {
+        animation: textEntrance 1.4s ease both;
+    }
+
+    .hero p {
+        animation: textEntrance 1.4s 0.3s ease both;
+    }
+
+    .hero .btn {
+        animation: textEntrance 1.4s 0.6s ease both;
+    }
+
+    .hero > :last-child:not(.gta-character) {
+        animation: sideEntrance 1.6s 0.4s ease both;
+    }
+
+    .hero .gta-character {
+        transition: translate 0.5s ease-out;
+    }
+}
+
+@keyframes textEntrance {
+    from {
+        opacity: 0;
+        translate: 0 35px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes sideEntrance {
+    from {
+        opacity: 0;
+        translate: 40px 0;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+</style>
+
+<script>
+(() => {
+    const hero = document.querySelector(".hero");
+    const character = document.querySelector(".gta-character");
+
+    if (!hero || !character) return;
+
+    const motion = window.matchMedia(
+        "(min-width: 769px) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
+
+    hero.addEventListener("mousemove", (e) => {
+        if (!motion.matches) return;
+
+        const rect = hero.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width - 0.5) * 24;
+        const y = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
+
+        character.style.translate = `${x}px ${y}px`;
+    });
+
+    hero.addEventListener("mouseleave", () => {
+        character.style.translate = "0px 0px";
+    });
+})();
+</script>
+
 </body>
 </html>
