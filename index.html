@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOP SHOT | Gaming Moments</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #060d13;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  background: #080f18;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.logo span {
+  color: #ffd52a;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 20px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #00eeb0;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 8%;
+  gap: 50px;
+  background:
+    radial-gradient(ellipse at 80% 40%,
+    #006d60, transparent 55%),
+    radial-gradient(ellipse at 10% 80%,
+    #003d70, transparent 60%),
+    #060d13;
+}
+
+.hero-text {
+  max-width: 650px;
+  animation: slideIn 1s ease;
+}
+
+h1 {
+  font-size: clamp(55px, 8vw, 110px);
+  line-height: 1;
+}
+
+.gradient {
+  background: linear-gradient(
+    90deg, #00ffb3, #00bfff, #ffe234, #00ffb3
+  );
+  background-size: 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientMove 5s infinite linear;
+}
+
+p {
+  line-height: 1.7;
+  color: #b8c7d5;
+  margin: 20px 0;
+}
+
+.panel {
+  width: 390px;
+  max-width: 100%;
+  padding: 35px;
+  background: #ffffff0c;
+  border: 1px solid #ffffff25;
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  animation: slideIn 1.4s ease;
+}
+
+.btn {
+  display: inline-block;
+  background: #00eeb0;
+  color: #061510;
+  padding: 17px 30px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px #00eeb066;
+}
+
+section {
+  padding: 100px 8%;
+}
+
+h2 {
+  font-size: 42px;
+  margin-bottom: 25px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.9s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  background: #03070b;
+  color: #8294a5;
+}
+
+@keyframes gradientMove {
+  to { background-position: 300%; }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 800px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav a {
+    margin-right: 10px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">TOP<span>SHOT</span></div>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#videos">Videos</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<div class="hero" id="home">
+
+  <div class="hero-text">
+    <h1>This is<br>
+      <span class="gradient">TOP SHOT.</span>
+    </h1>
+
+    <p>
+      The wildest GTA 6 moments, funniest fails
+      and unforgettable gaming clips.
+      All in one place.
+    </p>
+
+    <a class="btn"
+    href="https://www.youtube.com/@TopSHOT_07">
+      Watch on YouTube
+    </a>
+  </div>
+
+  <div class="panel">
+    <h2>Submit Your Clip</h2>
+    <p>
+      Got an epic gaming moment?
+      Get a chance to be featured on TOP SHOT.
+    </p>
+    <p>Clip submissions coming soon.</p>
+  </div>
+
+</div>
+
+<section id="videos" class="reveal">
+  <h2>Latest Videos</h2>
+  <p>Discover our funniest and craziest gaming moments.</p>
+
+  <a class="btn"
+  href="https://www.youtube.com/@TopSHOT_07/videos">
+    Explore Videos
+  </a>
+</section>
+
+<section id="about" class="reveal">
+  <h2>About TOP SHOT</h2>
+  <p>
+    TOP SHOT brings together entertaining gaming
+    moments, creative edits and unforgettable fails.
+    Join our growing gaming community.
+  </p>
+</section>
+
+<section id="contact" class="reveal">
+  <h2>Contact Us</h2>
+  <p>
+    For copyright concerns or clip removal requests,
+    please use our official removal form.
+  </p>
+
+  <a class="btn"
+  href="https://docs.google.com/forms/d/e/1FAIpQLSeFVqLB_QCAn9w1iZMVXPZG-g4IzK6RHdM4VfFvuz29u6CQZw/viewform">
+    Clip Removal Request
+  </a>
+</section>
+
+<footer>
+  © 2026 TOP SHOT. All rights reserved.
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+  observer.observe(section);
+});
+</script>
+
+</body>
+</html>
