@@ -375,5 +375,33 @@ if (hero) {
 }
 </style>
 
+<style>
+@media (min-width: 769px) {
+    .hero .gta-character {
+        width: 55%;
+        max-width: 900px;
+        max-height: 100%;
+        animation: smoothCharacterRise 2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+}
+
+@keyframes smoothCharacterRise {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 250px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero .gta-character {
+        animation: none;
+    }
+}
+</style>
+
 </body>
 </html>
