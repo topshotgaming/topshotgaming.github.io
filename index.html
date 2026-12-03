@@ -1482,5 +1482,50 @@ body.ts-menu-open .ts-blur-target {
 })();
 </script>
 
+<style>
+
+/* Fix unnecessary text gaps */
+
+.hero p,
+section p {
+    text-align: left !important;
+    word-spacing: normal !important;
+    letter-spacing: normal !important;
+    white-space: normal !important;
+    line-height: 1.7 !important;
+}
+
+.hero p .ts-magnetic-new,
+section p .ts-magnetic-new {
+    margin-inline: 0 !important;
+    padding: 0 !important;
+}
+
+.hero p span,
+section p span {
+    word-spacing: normal !important;
+    letter-spacing: normal !important;
+}
+
+.hero p .ts-magnetic-new:hover,
+section p .ts-magnetic-new:hover {
+    position: relative;
+    z-index: 2;
+}
+
+</style>
+
+<script>
+document.querySelectorAll(".hero p, section p")
+.forEach(p => {
+    Array.from(p.childNodes).forEach(node => {
+        if (node.nodeType === 3) {
+            node.textContent =
+                node.textContent.replace(/\s+/g, " ");
+        }
+    });
+});
+</script>
+
 </body>
 </html>
