@@ -402,6 +402,53 @@ transform: translate(-50%, 100%);
     }
 }
 </style>
+<style>
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(8,15,24,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(0,255,190,0.15);
+}
 
+nav a {
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #00e8b5;
+}
+
+.btn {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px rgba(0,255,190,0.35);
+}
+
+section {
+    scroll-margin-top: 110px;
+}
+
+.hero {
+    overflow: hidden;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080f18;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00bfa5;
+    border-radius: 10px;
+}
+</style>
 </body>
 </html>
