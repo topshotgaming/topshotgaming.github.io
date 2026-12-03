@@ -2243,13 +2243,13 @@ window.addEventListener("load", function () {
         form.textContent = "Complete Submission →";
         form.style.marginTop = "10px";
 
-        form.onclick = function () {
-          window.open(
-            "https://docs.google.com/forms/d/e/1FAIpQLSfAqRj1ZHU2wxQQv3Rrxfr9s0eMKeU86xKZLKncd04g48jzKA/viewform",
-            "_blank",
-            "noopener,noreferrer"
-          );
-        };
+       form.onclick = function () {
+  window.open(
+    "https://docs.google.com/forms/d/e/1FAIpQLSfAqRj1ZHU2wxQQv3Rrxfr9s0eMKeU86xKZLKncd04g48jzKA/viewform?usp=pp_url&entry.1557035973=" + encodeURIComponent(urlField.value),
+    "_blank",
+    "noopener,noreferrer"
+  );
+};
 
         finish.append(urlField, copy, form);
         panel.appendChild(finish);
