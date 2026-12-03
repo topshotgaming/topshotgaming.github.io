@@ -1300,5 +1300,187 @@ body.ts-menu-open .ts-blur-target {
 })();
 </script>
 
+<style>
+
+/* Remove water effects */
+
+.ts-water-drop,
+.water-ripple,
+.water-drop {
+    display: none !important;
+}
+
+/* Remove overlapping decorative text */
+
+.hero h1::before,
+.hero h1::after,
+.hero h1 span::before,
+.hero h1 span::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Soft black drop shadow */
+
+.hero h1 {
+    filter: drop-shadow(
+        3px 5px 7px rgba(0,0,0,0.60)
+    );
+}
+
+/* Clean magnetic letters */
+
+.ts-magnetic-new {
+    display: inline-block;
+    white-space: pre;
+    transform-origin: center;
+    will-change: transform;
+}
+
+.hero h1 .ts-magnetic-new {
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    animation: cleanTopColors 6s linear infinite !important;
+}
+
+@keyframes cleanTopColors {
+    0%, 100% { color: #00efb5; }
+    33% { color: #00baff; }
+    66% { color: #ffe135; }
+}
+
+</style>
+
+<script>
+(() => {
+
+    function setupMagneticZoom() {
+
+        const heading = document.querySelector(".hero h1");
+
+        if (heading) {
+            heading.textContent = "TOP SHOT";
+            heading.style.background = "none";
+            heading.style.opacity = "1";
+        }
+
+        const targets = document.querySelectorAll(
+            ".hero h1, .hero h2, .hero p, section h2, section p"
+        );
+
+        targets.forEach(target => {
+
+            const text = target.textContent.trim();
+
+            if (!text) return;
+
+            target.textContent = "";
+            target.setAttribute("aria-label", text);
+
+            const letters = [];
+
+            let mouseX = null;
+            let mouseY = null;
+
+            text.split(" ").forEach((word, wi) => {
+
+                if (wi > 0) {
+                    target.appendChild(
+                        document.createTextNode(" ")
+                    );
+                }
+
+                const group = document.createElement("span");
+
+                group.style.display = "inline-block";
+                group.style.whiteSpace = "nowrap";
+
+                [...word].forEach(char => {
+
+                    const letter = document.createElement("span");
+
+                    letter.className = "ts-magnetic-new";
+                    letter.textContent = char;
+                    letter.setAttribute("aria-hidden", "true");
+
+                    letter.style.animationDelay =
+                        `${-letters.length * 0.18}s`;
+
+                    group.appendChild(letter);
+
+                    letters.push({
+                        el: letter,
+                        zoom: 0
+                    });
+
+                });
+
+                target.appendChild(group);
+
+            });
+
+            target.addEventListener("pointermove", e => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            target.addEventListener("pointerleave", () => {
+                mouseX = null;
+                mouseY = null;
+            });
+
+            function animate() {
+
+                letters.forEach(item => {
+
+                    const rect =
+                        item.el.getBoundingClientRect();
+
+                    const cx = rect.left + rect.width / 2;
+                    const cy = rect.top + rect.height / 2;
+
+                    const distance = mouseX === null
+                        ? 1000
+                        : Math.hypot(mouseX - cx, mouseY - cy);
+
+                    const desired =
+                        0.70 * Math.exp(
+                            -Math.pow(distance / 50, 2)
+                        );
+
+                    item.zoom +=
+                        (desired - item.zoom) * 0.13;
+
+                    item.el.style.transform =
+                        `scale(${1 + item.zoom})`;
+
+                    item.el.style.marginInline =
+                        `${item.el.offsetWidth * item.zoom * 0.55}px`;
+
+                });
+
+                requestAnimationFrame(animate);
+
+            }
+
+            if (!window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches) {
+                animate();
+            }
+
+        });
+
+    }
+
+    if (document.readyState === "complete") {
+        setupMagneticZoom();
+    } else {
+        window.addEventListener("load", setupMagneticZoom);
+    }
+
+})();
+</script>
+
 </body>
 </html>
