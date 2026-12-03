@@ -1037,5 +1037,268 @@ body.ts-menu-open .ts-blur-target {
 }
 </style>
 
+<style>
+
+/* TOP SHOT moving colors */
+
+.hero h1 .ts-gradient-letter,
+.hero h1 .ts-new-color {
+    display: inline-block;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+    animation: tsMovingColors 6s linear infinite !important;
+}
+
+@keyframes tsMovingColors {
+    0%, 100% {
+        color: #00efb5;
+    }
+    33% {
+        color: #00baff;
+    }
+    66% {
+        color: #ffe13b;
+    }
+}
+
+/* Single point water ripple */
+
+.ts-water-drop {
+    position: fixed;
+    width: 110px;
+    height: 110px;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+}
+
+.ts-water-drop i {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(142, 252, 227, 0.85);
+    box-shadow:
+        inset 0 0 5px rgba(123, 220, 203, 0.3),
+        0 0 5px rgba(123, 220, 203, 0.3);
+    animation: tsWaterSpread 0.95s ease-out both;
+}
+
+.ts-water-drop i:nth-child(2) {
+    animation-delay: 0.09s;
+}
+
+.ts-water-drop i:nth-child(3) {
+    animation-delay: 0.18s;
+}
+
+@keyframes tsWaterSpread {
+    0% {
+        transform: scale(0.05);
+        opacity: 0.85;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+/* Disable previous background ripples */
+
+.hero .water-ripple {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ts-water-drop {
+        display: none;
+    }
+    .hero h1 .ts-new-color,
+    .hero h1 .ts-gradient-letter {
+        animation: none !important;
+        color: #00efb5;
+    }
+}
+
+</style>
+
+<script>
+(() => {
+
+    function setupTopShot() {
+
+        const heading = document.querySelector(".hero h1");
+
+        if (heading) {
+
+            const walker = document.createTreeWalker(
+                heading,
+                NodeFilter.SHOW_TEXT
+            );
+
+            const nodes = [];
+
+            while (walker.nextNode()) {
+                nodes.push(walker.currentNode);
+            }
+
+            const fullText = nodes.map(
+                n => n.textContent
+            ).join("");
+
+            const intro = fullText.match(/this\s+is/i);
+
+            let position = 0;
+
+            nodes.forEach(node => {
+
+                let value = node.textContent;
+                let result = "";
+
+                for (let i = 0; i < value.length; i++) {
+
+                    const index = position + i;
+
+                    const removeIntro = intro &&
+                        index >= intro.index &&
+                        index < intro.index + intro[0].length;
+
+                    if (!removeIntro && value[i] !== ".") {
+                        result += value[i];
+                    }
+                }
+
+                position += value.length;
+                node.textContent = result;
+
+            });
+
+            heading.querySelectorAll("br").forEach(
+                br => br.remove()
+            );
+
+            heading.querySelectorAll("span").forEach(
+                span => {
+                    if (!span.textContent.trim()) {
+                        span.style.display = "none";
+                    }
+                }
+            );
+
+            let letters = heading.querySelectorAll(
+                ".ts-letter"
+            );
+
+            if (!letters.length) {
+
+                const text = "TOP SHOT";
+
+                heading.textContent = "";
+
+                const wrapper = document.createElement("span");
+
+                wrapper.style.display = "inline-block";
+
+                [...text].forEach(char => {
+
+                    const letter = document.createElement("span");
+
+                    letter.textContent = char;
+                    letter.style.whiteSpace = "pre";
+                    letter.className = "ts-new-color";
+
+                    wrapper.appendChild(letter);
+
+                });
+
+                heading.appendChild(wrapper);
+
+                letters = wrapper.querySelectorAll("span");
+            }
+
+            letters.forEach((letter, index) => {
+
+                if (!letter.textContent.trim()) return;
+
+                letter.classList.add("ts-new-color");
+
+                letter.style.removeProperty("color");
+
+                letter.style.setProperty(
+                    "animation-delay",
+                    `${-index * 0.2}s`,
+                    "important"
+                );
+
+            });
+
+        }
+
+        /* Water effect */
+
+        const targets = document.querySelectorAll(
+            ".hero h1, .hero p, section h2, section p"
+        );
+
+        targets.forEach(target => {
+
+            let played = false;
+
+            function createRipple(event) {
+
+                if (played) return;
+
+                if (window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches) return;
+
+                played = true;
+
+                const drop = document.createElement("div");
+
+                drop.className = "ts-water-drop";
+
+                drop.style.left = event.clientX + "px";
+                drop.style.top = event.clientY + "px";
+
+                drop.innerHTML = "<i></i><i></i><i></i>";
+
+                document.body.appendChild(drop);
+
+                setTimeout(() => {
+                    drop.remove();
+                }, 1200);
+
+            }
+
+            target.addEventListener(
+                "pointerenter",
+                createRipple
+            );
+
+            target.addEventListener(
+                "click",
+                createRipple
+            );
+
+            target.addEventListener(
+                "pointerleave",
+                () => {
+                    played = false;
+                }
+            );
+
+        });
+
+    }
+
+    if (document.readyState === "complete") {
+        setupTopShot();
+    } else {
+        window.addEventListener("load", setupTopShot);
+    }
+
+})();
+</script>
+
 </body>
 </html>
