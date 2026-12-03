@@ -1526,6 +1526,76 @@ document.querySelectorAll(".hero p, section p")
     });
 });
 </script>
+<style>
+.hero p .ts-magnetic-new,
+section p .ts-magnetic-new {
+    transform: scale(var(--small-zoom, 1)) !important;
+    margin-inline: var(--small-gap, 0px) !important;
+    transform-origin: center;
+    transition: transform 0.18s ease,
+                margin 0.18s ease;
+}
+</style>
 
+<script>
+(() => {
+    window.addEventListener("load", () => {
+
+        document.querySelectorAll(
+            ".hero p, section p"
+        ).forEach(p => {
+
+            p.addEventListener("pointermove", e => {
+
+                p.querySelectorAll(".ts-magnetic-new")
+                .forEach(letter => {
+
+                    const rect =
+                        letter.getBoundingClientRect();
+
+                    const distance = Math.hypot(
+                        e.clientX - rect.left - rect.width / 2,
+                        e.clientY - rect.top - rect.height / 2
+                    );
+
+                    const zoom = 0.25 * Math.exp(
+                        -Math.pow(distance / 25, 2)
+                    );
+
+                    letter.style.setProperty(
+                        "--small-zoom", 1 + zoom
+                    );
+
+                    letter.style.setProperty(
+                        "--small-gap",
+                        `${letter.offsetWidth * zoom * 0.65}px`
+                    );
+
+                });
+
+            });
+
+            p.addEventListener("pointerleave", () => {
+
+                p.querySelectorAll(".ts-magnetic-new")
+                .forEach(letter => {
+
+                    letter.style.setProperty(
+                        "--small-zoom", "1"
+                    );
+
+                    letter.style.setProperty(
+                        "--small-gap", "0px"
+                    );
+
+                });
+
+            });
+
+        });
+
+    });
+})();
+</script>
 </body>
 </html>
