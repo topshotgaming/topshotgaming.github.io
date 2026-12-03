@@ -1828,4 +1828,99 @@ window.addEventListener("load", () => {
 }
 </style>
 
+<style>
+#tsClipPanel {
+  width: 100%;
+  max-width: 330px;
+  padding: 26px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.065);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255,255,255,0.17);
+  border-radius: 22px;
+  box-shadow: none;
+}
+
+#tsClipPanel h3 {
+  font-size: 23px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  color: #e5f5fa;
+}
+
+#tsClipPanel h3::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 3px;
+  background: #65e8cf;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+#tsDrop {
+  min-height: 150px;
+  background: rgba(255,255,255,0.035);
+  border: 1px dashed rgba(190,240,245,0.35);
+  border-radius: 12px;
+  gap: 9px;
+}
+
+#tsDrop svg {
+  width: 40px;
+  height: 40px;
+  stroke: #8ce9db;
+}
+
+#tsDrop strong {
+  font-size: 14px;
+}
+
+#tsDrop small {
+  font-size: 11px;
+  color: #b5cdd8;
+}
+
+#tsDrop:hover {
+  background: rgba(100,255,220,0.09);
+  border-color: #65e8cf;
+}
+
+#tsClipPanel input:not([type=checkbox]):not([type=file]),
+#tsClipPanel textarea {
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 9px;
+  padding: 14px;
+}
+
+#tsClipPanel input::placeholder {
+  color: #b5cdd8;
+}
+
+#tsClipPanel button {
+  background: linear-gradient(110deg,#00dfaa,#00b9d0);
+  border: 1px solid rgba(150,255,230,0.5);
+  border-radius: 10px;
+  min-height: 50px;
+  color: #052c32;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#tsClipPanel .ts-dots {
+  margin: 10px 0 20px;
+}
+
+#tsClipPanel .ts-dots i.active {
+  background: #65e8cf;
+  box-shadow: 0 0 10px #65e8cf66;
+}
+
+.ts-or {
+  margin: 20px 0;
+}
+</style>
+
 </html>
