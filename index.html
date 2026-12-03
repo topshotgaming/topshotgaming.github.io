@@ -284,6 +284,81 @@ document.querySelectorAll(".reveal").forEach(section => {
   observer.observe(section);
 });
 </script>
+<script>
+const hero = document.querySelector('.hero');
 
+if (hero) {
+  hero.style.position = 'relative';
+  hero.style.overflow = 'hidden';
+
+  const character = document.createElement('img');
+  character.src = 'Jason%20and%20Lucia%20Neon%20Duo.png';
+  character.alt = 'GTA VI Jason and Lucia';
+  character.className = 'gta-character';
+  hero.prepend(character);
+
+  hero.addEventListener('mousemove', e => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - r.left - r.width / 2) / 45;
+    character.style.translate = x + 'px 0';
+  });
+
+  hero.addEventListener('mouseleave', () => {
+    character.style.translate = '0px 0px';
+  });
+}
+</script>
+
+<style>
+.gta-character {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 34%;
+  max-height: 90%;
+  object-fit: contain;
+  object-position: bottom;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: characterEntry 1.5s ease-out;
+  transition: translate 0.3s ease-out;
+}
+
+.hero > :not(.gta-character) {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes characterEntry {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 80px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .gta-character {
+    position: relative;
+    left: auto;
+    width: 85%;
+    max-height: 400px;
+    transform: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gta-character {
+    animation: none;
+    transition: none;
+  }
+}
+</style>
 </body>
 </html>
